@@ -1,0 +1,47 @@
+﻿@model List<DamageRecord>
+@{
+    ViewData["Title"] = "تقرير التلفيات";
+}
+
+<h2>تقرير الأدوية التالفة ومنتهية الصلاحية</h2>
+<form method="get" class="row mb-3">
+    <div class="col-md-3">
+        <label>من تاريخ</label>
+        <input type="date" name="from" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label>إلى تاريخ</label>
+        <input type="date" name="to" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary mt-4">عرض</button>
+    </div>
+</form>
+<div class="alert alert-warning">إجمالي تكلفة التالف: @ViewBag.TotalCost جنيه</div>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>المنتج</th>
+            <th>الكمية</th>
+            <th>التكلفة</th>
+            <th>السبب</th>
+            <th>تاريخ التسجيل</th>
+            <th>المبلغ عن</th>
+            <th>تاريخ الموافقة</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Product?.Name</td>
+                <td>@d.Quantity</td>
+                <td>@d.Cost</td>
+                <td>@d.Reason</td>
+                <td>@d.DamageDate.ToShortDateString()</td>
+                <td>@d.ReportedBy?.FullName</td>
+                <td>@(d.ApprovedByUserId.HasValue? d.ApprovedBy?.FullName : "")</td>
+            </tr>
+        }
+    </tbody>
+</table>

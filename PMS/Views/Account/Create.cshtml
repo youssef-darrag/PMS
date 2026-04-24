@@ -1,0 +1,38 @@
+﻿@model User
+@{
+    ViewData["Title"] = "إضافة مستخدم";
+}
+
+<h2>إضافة مستخدم جديد</h2>
+<form method="post">
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">اسم المستخدم</label>
+            <input asp-for="Username" class="form-control" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">كلمة المرور</label>
+            <input type="text" name="password" class="form-control" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">الاسم الكامل</label>
+            <input asp-for="FullName" class="form-control" required />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">الدور</label>
+            <select asp-for="Role" class="form-control" required>
+                <option value="">-- اختر --</option>
+                <option value="Manager">مدير</option>
+                <option value="Pharmacist">صيدلي</option>
+                <option value="Delivery">توصيل</option>
+                <option value="Cleaner">نظافة</option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">الفترة (شيقة)</label>
+            <input asp-for="Shift" class="form-control" />
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">حفظ</button>
+    <a href="/Account/Index" class="btn btn-secondary">إلغاء</a>
+</form>

@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "لوحة التحكم";
+}
+
+<div class="text-center mb-4">
+    <h1>مرحباً @ViewBag.FullName</h1>
+    <p>دورك: @ViewBag.Role</p>
+</div>
+
+@if (ViewBag.Alerts != null && ((List<Alert>)ViewBag.Alerts).Count > 0)
+{
+    <div class="alert alert-warning">
+        <h4>⚠️ التنبيهات</h4>
+        <ul>
+            @foreach (var alert in ViewBag.Alerts)
+            {
+                <li class="@(alert.Priority == "High" ? "text-danger fw-bold" : "")">@alert.Message</li>
+            }
+        </ul>
+    </div>
+}
+
+<div class="row">
+    @if (ViewBag.Role == "Manager" || ViewBag.Role == "Pharmacist")
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">بيع جديد</h5>
+                    <a href="/Sale/Create" class="btn btn-success">بيع</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">المنتجات</h5>
+                    <a href="/Product" class="btn btn-primary">إدارة</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">التلفيات</h5>
+                    <a href="/Damage" class="btn btn-warning">تسجيل</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">سجل المبيعات</h5>
+                    <a href="/Sale/History" class="btn btn-info">عرض</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">طلبات التوصيل</h5>
+                    <a href="/Delivery" class="btn btn-secondary">إدارة</a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (ViewBag.Role == "Delivery")
+    {
+        <div class="col-md-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">طلبات التوصيل</h5>
+                    <a href="/Delivery" class="btn btn-info">عرض</a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (ViewBag.Role == "Cleaner")
+    {
+        <div class="col-md-6 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">الإبلاغ عن تالف</h5>
+                    <a href="/Damage/Report" class="btn btn-secondary">إبلاغ</a>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (ViewBag.Role == "Manager")
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">التقارير</h5>
+                    <a href="/Report/Sales" class="btn btn-dark">تقارير</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">المستخدمين</h5>
+                    <a href="/Account/Index" class="btn btn-secondary">إدارة</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">الموردين</h5>
+                    <a href="/Suppliers" class="btn btn-secondary">إدارة</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

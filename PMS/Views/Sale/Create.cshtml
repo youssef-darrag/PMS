@@ -1,0 +1,138 @@
+﻿@{
+    ViewData["Title"] = "بيع جديد";
+    var products = ViewBag.Products as List<Product>;
+}
+
+<h2>عملية بيع جديدة</h2>
+<form method="post" id="saleForm">
+    <div class="card mb-3">
+        <div class="card-header">معلومات العميل</div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6 mb-2">
+                    <label>اسم العميل</label>
+                    <input type="text" name="CustomerName" class="form-control" />
+                </div>
+                <div class="col-md-6 mb-2">
+                    <label>طريقة الدفع</label>
+                    <select name="PaymentMethod" class="form-control" required>
+                        <option value="Cash">كاش</option>
+                        <option value="Card">بطاقة</option>
+                        <option value="Digital">محفظة إلكترونية</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-check mb-2">
+                <input type="checkbox" id="deliveryCheck" name="deliveryRequested" value="true" class="form-check-input" />
+                <label class="form-check-label">طلب توصيل للمنزل</label>
+            </div>
+            <div id="deliveryFields" style="display:none;">
+                <div class="row">
+                    <div class="col-md-6 mb-2">
+                        <label>رقم الهاتف</label>
+                        <input type="text" name="customerPhone" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-2">
+                        <label>العنوان</label>
+                        <input type="text" name="customerAddress" class="form-control" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-3">
+        <div class="card-header">المنتجات</div>
+        <div class="card-body">
+            <table class="table" id="itemsTable">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>الكمية</th>
+                        <th>سعر الوحدة</th>
+                        <th>الإجمالي</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <select class="form-control product-select" name="productIds">
+                                <option value="">-- اختر --</option>
+                                @foreach (var p in products)
+                                {
+                                    <option value="@p.ProductId" data-price="@p.Price" data-stock="@p.Stock">@p.Name (متوفر: @p.Stock)</option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input type="number" name="quantities" class="form-control qty" min="1" />
+                        </td>
+                        <td class="price">0</td>
+                        <td class="line-total">0</td>
+                        <td>
+                            <button type="button" class="btn btn-danger remove-row">حذف</button>
+                        </td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end">
+                            <strong>الإجمالي الكلي:</strong>
+                        </td>
+                        <td colspan="2" id="grandTotal">0</td>
+                    </tr>
+                </tfoot>
+            </table>
+            <button type="button" id="addRow" class="btn btn-secondary">+ إضافة منتج آخر</button>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-success">إتمام البيع</button>
+    <a href="/Home/Index" class="btn btn-secondary">إلغاء</a>
+</form>
+
+@section Scripts {
+    <script>
+        function updateTotals(){
+            let grand = 0;
+
+            document.querySelectorAll('#itemsTable tbody tr').forEach(row => {
+                const select = row.querySelector('.product-select');
+                const price = select?.selectedOptions[0]?.getAttribute('data-price') || 0;
+                const qty = row.querySelector('.qty')?.value || 0;
+                const lineTotal = price * qty;
+
+                row.querySelector('.price').innerText = price;
+                row.querySelector('.line-total').innerText = lineTotal;
+
+                grand += lineTotal;
+            });
+
+            document.getElementById('grandTotal').innerText = grand;
+        }
+
+        document.getElementById('itemsTable').addEventListener('change', updateTotals);
+        document.getElementById('itemsTable').addEventListener('input', updateTotals);
+
+        document.getElementById('addRow').onclick = () => {
+            const tbody = document.querySelector('#itemsTable tbody');
+            const newRow = tbody.rows[0].cloneNode(true);
+
+            newRow.querySelectorAll('input').forEach(i => i.value = '');
+            newRow.querySelector('.price').innerText = '0';
+            newRow.querySelector('.line-total').innerText = '0';
+
+            tbody.appendChild(newRow);
+        };
+
+        document.getElementById('itemsTable').addEventListener('click', e => {
+            if (e.target.classList.contains('remove-row') && document.querySelectorAll('#itemsTable tbody tr').length > 1)
+                e.target.closest('tr').remove();
+
+            updateTotals();
+        });
+
+        document.getElementById('deliveryCheck').onchange = function() {
+            document.getElementById('deliveryFields').style.display = this.checked ? 'block' : 'none';
+        };
+    </script>
+}

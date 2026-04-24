@@ -1,0 +1,47 @@
+﻿@model List<Sale>
+@{
+    ViewData["Title"] = "تقرير المبيعات";
+}
+
+<h2>تقرير المبيعات</h2>
+<form method="get" class="row mb-3">
+    <div class="col-md-3">
+        <label>من تاريخ</label>
+        <input type="date" name="from" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label>إلى تاريخ</label>
+        <input type="date" name="to" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary mt-4">عرض</button>
+    </div>
+</form>
+<div class="alert alert-info">
+    إجمالي المبيعات: @ViewBag.TotalSales جنيه | عدد المعاملات: @ViewBag.TotalTransactions
+</div>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>رقم الفاتورة</th>
+            <th>العميل</th>
+            <th>التاريخ</th>
+            <th>الإجمالي</th>
+            <th>طريقة الدفع</th>
+            <th>البائع</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.InvoiceNumber</td>
+                <td>@s.CustomerName</td>
+                <td>@s.SaleDate.ToShortDateString()</td>
+                <td>@s.TotalAmount</td>
+                <td>@s.PaymentMethod</td>
+                <td>@s.User?.FullName</td>
+            </tr>
+        }
+    </tbody>
+</table>

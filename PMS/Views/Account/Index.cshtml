@@ -1,0 +1,35 @@
+﻿@model List<User>
+@{
+    ViewData["Title"] = "إدارة المستخدمين";
+}
+
+<h2>المستخدمون</h2>
+<a href="/Account/Create" class="btn btn-success mb-3">+ إضافة مستخدم جديد</a>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>اسم المستخدم</th>
+            <th>الاسم الكامل</th>
+            <th>الدور</th>
+            <th>الحالة</th>
+            <th>آخر دخول</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Username</td>
+                <td>@u.FullName</td>
+                <td>@u.Role</td>
+                <td>@(u.IsActive ? "نشط" : "غير نشط")</td>
+                <td>@(u.LastLogin?.ToShortDateString() ?? "—")</td>
+                <td>
+                    <a href="/Account/Edit/@u.UserId" class="btn btn-sm btn-primary">تعديل</a>
+                    <a href="/Account/Delete/@u.UserId" class="btn btn-sm btn-danger" onclick="return confirm('حذف المستخدم؟')">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

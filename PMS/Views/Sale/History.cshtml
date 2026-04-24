@@ -1,0 +1,31 @@
+﻿@model List<Sale>
+@{
+    ViewData["Title"] = "سجل المبيعات";
+}
+
+<h2>سجل المبيعات</h2>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>رقم الفاتورة</th>
+            <th>العميل</th>
+            <th>التاريخ</th>
+            <th>الإجمالي</th>
+            <th>طريقة الدفع</th>
+            <th>البائع</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var sale in Model)
+        {
+            <tr>
+                <td>@sale.InvoiceNumber</td>
+                <td>@sale.CustomerName</td>
+                <td>@sale.SaleDate.ToShortDateString()</td>
+                <td>@sale.TotalAmount</td>
+                <td>@sale.PaymentMethod</td>
+                <td>@sale.User?.FullName</td>
+            </tr>
+        }
+    </tbody>
+</table>

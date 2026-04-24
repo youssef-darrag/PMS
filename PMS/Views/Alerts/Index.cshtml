@@ -1,0 +1,39 @@
+﻿@model List<Alert>
+@{
+    ViewData["Title"] = "التنبيهات";
+}
+
+<h2>التنبيهات النشطة</h2>
+@if (!Model.Any())
+{
+    <div class="alert alert-success">لا توجد تنبيهات نشطة حالياً.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>النوع</th>
+                <th>الرسالة</th>
+                <th>الأولوية</th>
+                <th>التاريخ</th>
+                <th>المنتج</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in Model)
+            {
+                <tr class="@(a.Priority == "High" ? "table-danger" : "table-warning")">
+                    <td>@(a.Type == "Expiry" ? "صلاحية" : "مخزون منخفض")</td>
+                    <td>@a.Message</td>
+                    <td>@a.Priority</td>
+                    <td>@a.AlertDate.ToShortDateString()</td>
+                    <td>@a.Product?.Name</td>
+                    <td><a href="/Alerts/Resolve/@a.AlertId" class="btn btn-sm btn-success">حل</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+<a href="/Alerts/History" class="btn btn-secondary">سجل التنبيهات</a>

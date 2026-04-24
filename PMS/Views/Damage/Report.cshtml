@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "الإبلاغ عن تالف";
+    var products = ViewBag.Products as List<Product>;
+}
+
+<h2>تسجيل دواء تالف أو منتهي الصلاحية</h2>
+<form method="post" action="/Damage/Report">
+    <div class="mb-3">
+        <label class="form-label">المنتج</label>
+        <select name="ProductId" class="form-control" required>
+            <option value="">-- اختر --</option>
+            @foreach (var p in products)
+            {
+                <option value="@p.ProductId">@p.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">الكمية</label>
+        <input type="number" name="Quantity" class="form-control" min="1" required />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">السبب</label>
+        <textarea name="Reason" class="form-control" rows="2"></textarea>
+    </div>
+    <button type="submit" class="btn btn-danger">إرسال التبليغ</button>
+    @if (Context.Session.GetString("Role") == "Cleaner")
+    {
+        <a href="/Home/Index" class="btn btn-secondary">إلغاء</a>
+    }
+    @if (Context.Session.GetString("Role") == "Manager" || Context.Session.GetString("Role") == "Pharmacist")
+    {
+        <a href="/Damage" class="btn btn-secondary">إلغاء</a>
+    }
+</form>

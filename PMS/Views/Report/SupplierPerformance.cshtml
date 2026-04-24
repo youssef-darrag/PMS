@@ -1,0 +1,29 @@
+﻿@model List<Supplier>
+@{
+    ViewData["Title"] = "أداء الموردين";
+}
+
+<h2>تقرير أداء الموردين</h2>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>المورد</th>
+            <th>شخص الاتصال</th>
+            <th>الهاتف</th>
+            <th>التقييم</th>
+            <th>مدة التوصيل</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr class="@(s.Rating < 4m ? "table-danger" : (s.Rating < 4.5m ? "table-warning" : ""))">
+                <td>@s.Name</td>
+                <td>@s.ContactPerson</td>
+                <td>@s.Phone</td>
+                <td>@s.Rating</td>
+                <td>@s.DeliveryTime</td>
+            </tr>
+        }
+    </tbody>
+</table>

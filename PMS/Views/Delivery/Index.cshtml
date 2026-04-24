@@ -1,0 +1,59 @@
+﻿@model List<DeliveryOrder>
+@{
+    ViewData["Title"] = "إدارة التوصيل";
+}
+
+<h2>طلبات التوصيل</h2>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>رقم الفاتورة</th>
+            <th>العميل</th>
+            <th>العنوان</th>
+            <th>الحالة</th>
+            <th>مندوب التوصيل</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.Sale?.InvoiceNumber</td>
+                <td>@order.CustomerName - @order.CustomerPhone</td>
+                <td>@order.CustomerAddress</td>
+                <td>@order.Status</td>
+                <td>@(order.DeliveryPersonId.HasValue? order.DeliveryPerson?.FullName : "غير معين")</td>
+                <td>
+                    @if (Context.Session.GetString("Role") == "Pharmacist" || Context.Session.GetString("Role") == "Manager")
+                    {
+                        <form method="post" action="/Delivery/Assign" style="display:inline">
+                            <input type="hidden" name="id" value="@order.DeliveryOrderId" />
+                            <select name="deliveryPersonId" class="form-select d-inline w-auto">
+                                @foreach (var del in ViewBag.DeliveryStaff as List<User> ?? new List<User>())
+                                {
+                                    <option value="@del.UserId">@del.FullName</option>
+                                }
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">تعيين</button>
+                        </form>
+                    }
+                    @if (Context.Session.GetString("Role") == "Delivery" || Context.Session.GetString("Role") == "Pharmacist" || Context.Session.GetString("Role") == "Manager")
+                    {
+                        <form method="post" action="/Delivery/UpdateStatus" style="display:inline">
+                            <input type="hidden" name="id" value="@order.DeliveryOrderId" />
+                            <select name="status" class="form-select d-inline w-auto">
+                                <option value="Pending" selected="@(order.Status == "Pending")">قيد الانتظار</option>
+                                <option value="Assigned" selected="@(order.Status == "Assigned")">تم التعيين</option>
+                                <option value="OutForDelivery" selected="@(order.Status == "OutForDelivery")">خرج للتوصيل</option>
+                                <option value="Delivered" selected="@(order.Status == "Delivered")">تم التوصيل</option>
+                                <option value="Failed" selected="@(order.Status == "Failed")">فشل التوصيل</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-info">تحديث</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

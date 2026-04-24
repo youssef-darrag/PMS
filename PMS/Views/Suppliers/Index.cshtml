@@ -1,0 +1,36 @@
+﻿@model List<Supplier>
+@{
+    ViewData["Title"] = "إدارة الموردين";
+}
+
+<h2>الموردون</h2>
+<a href="/Suppliers/Create" class="btn btn-success mb-3">+ إضافة مورد جديد</a>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>الاسم</th>
+            <th>شخص الاتصال</th>
+            <th>الهاتف</th>
+            <th>البريد الإلكتروني</th>
+            <th>التقييم</th>
+            <th>مدة التوصيل</th>
+            <th>عدد المنتجات</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.ContactPerson</td>
+                <td>@s.Phone</td>
+                <td>@s.Email</td>
+                <td>@s.Rating</td>
+                <td>@s.DeliveryTime</td>
+                <td>@(s.Products?.Count ?? 0)</td>
+                <td><a href="/Suppliers/Edit/@s.SupplierId" class="btn btn-sm btn-primary">تعديل</a> <a href="/Suppliers/Delete/@s.SupplierId" class="btn btn-sm btn-danger" onclick="return confirm('حذف المورد؟')">حذف</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

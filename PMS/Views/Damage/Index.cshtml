@@ -1,0 +1,42 @@
+﻿@model List<DamageRecord>
+@{
+    ViewData["Title"] = "سجل التلفيات";
+}
+
+<h2>سجل الأدوية التالفة ومنتهية الصلاحية</h2>
+<a href="/Damage/Report" class="btn btn-primary mb-3">+ تسجيل تالف جديد</a>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>المنتج</th>
+            <th>الكمية</th>
+            <th>التكلفة</th>
+            <th>السبب</th>
+            <th>تاريخ التسجيل</th>
+            <th>المبلغ عن</th>
+            <th>الحالة</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.Product?.Name</td>
+                <td>@d.Quantity</td>
+                <td>@d.Cost</td>
+                <td>@d.Reason</td>
+                <td>@d.DamageDate.ToShortDateString()</td>
+                <td>@d.ReportedBy?.FullName</td>
+                <td>@d.Status</td>
+                <td>
+                    @if (d.Status == "Pending" && (Context.Session.GetString("Role") == "Manager" || Context.Session.GetString("Role") == "Pharmacist"))
+                    {
+                        <a href="/Damage/Approve/@d.DamageRecordId" class="btn btn-sm btn-success">موافقة</a>
+                        <a href="/Damage/Reject/@d.DamageRecordId" class="btn btn-sm btn-danger">رفض</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

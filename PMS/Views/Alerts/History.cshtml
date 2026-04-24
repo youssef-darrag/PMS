@@ -1,0 +1,31 @@
+﻿@model List<Alert>
+@{
+    ViewData["Title"] = "سجل التنبيهات";
+}
+
+<h2>سجل التنبيهات السابقة</h2>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>النوع</th>
+            <th>الرسالة</th>
+            <th>الأولوية</th>
+            <th>التاريخ</th>
+            <th>تم الحل</th>
+            <th>المنتج</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@(a.Type == "Expiry" ? "صلاحية" : "مخزون منخفض")</td>
+                <td>@a.Message</td>
+                <td>@a.Priority</td>
+                <td>@a.AlertDate.ToShortDateString()</td>
+                <td>@(a.Resolved ? "نعم" : "لا")</td>
+                <td>@a.Product?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>

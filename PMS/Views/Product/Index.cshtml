@@ -1,0 +1,66 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "المنتجات";
+}
+
+<h2>إدارة المنتجات والمخزون</h2>
+
+@if (ViewBag.ExpiryAlerts != null && ViewBag.ExpiryAlerts.Count > 0)
+{
+    <div class="alert alert-warning">
+        <strong>⚠️ تنبيه صلاحية:</strong> المنتجات التالية ستنتهي صلاحيتها خلال 30 يوماً:
+        <ul>
+            @foreach (var p in ViewBag.ExpiryAlerts)
+            {
+                <li>@p.Name - تنتهي في @p.ExpirationDate.ToShortDateString()</li>
+            }
+        </ul>
+    </div>
+}
+
+@if (ViewBag.LowStockAlerts != null && ViewBag.LowStockAlerts.Count > 0)
+{
+    <div class="alert alert-danger">
+        <strong>❗ مخزون منخفض:</strong>
+        <ul>
+            @foreach (var p in ViewBag.LowStockAlerts)
+            {
+                <li>@p.Name - المتبقي @p.Stock فقط (الحد الأدنى @p.MinStock)</li>
+            }
+        </ul>
+    </div>
+}
+
+<a href="/Product/Create" class="btn btn-success mb-3">+ إضافة منتج جديد</a>
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>الاسم</th>
+            <th>المادة الفعالة</th>
+            <th>السعر</th>
+            <th>المخزون</th>
+            <th>الحد الأدنى</th>
+            <th>تاريخ الصلاحية</th>
+            <th>المورد</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr class="@(p.Stock <= p.MinStock ? "table-danger" : (p.ExpirationDate <= DateTime.Now.AddDays(30) ? "table-warning" : ""))">
+                <td>@p.Name</td>
+                <td>@p.ActiveIngredient</td>
+                <td>@p.Price</td>
+                <td>@p.Stock</td>
+                <td>@p.MinStock</td>
+                <td>@p.ExpirationDate.ToShortDateString()</td>
+                <td>@p.Supplier?.Name</td>
+                <td>
+                    <a href="/Product/Edit/@p.ProductId" class="btn btn-sm btn-primary">تعديل</a>
+                    <a href="/Product/Delete/@p.ProductId" class="btn btn-sm btn-danger" onclick="return confirm('هل أنت متأكد؟')">حذف</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

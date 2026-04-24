@@ -1,0 +1,25 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "المنتجات الأكثر قرباً للانتهاء";
+}
+
+<h2>المنتجات التي تنتهي صلاحيتها خلال 30 يوماً</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>المنتج</th>
+            <th>تاريخ الصلاحية</th>
+            <th>المخزون</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr class="table-warning">
+                <td>@p.Name</td>
+                <td>@p.ExpirationDate.ToShortDateString()</td>
+                <td>@p.Stock</td>
+            </tr>
+        }
+    </tbody>
+</table>

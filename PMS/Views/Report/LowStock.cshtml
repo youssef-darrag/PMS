@@ -1,0 +1,27 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "تقرير المخزون المنخفض";
+}
+
+<h2>المنتجات ذات المخزون المنخفض</h2>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>المنتج</th>
+            <th>المخزون الحالي</th>
+            <th>الحد الأدنى</th>
+            <th>تاريخ الصلاحية</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr class="table-danger">
+                <td>@p.Name</td>
+                <td>@p.Stock</td>
+                <td>@p.MinStock</td>
+                <td>@p.ExpirationDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
